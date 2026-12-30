@@ -1,0 +1,7 @@
+# GTK comes from MSYS2, and so the program is built for its toolchain.
+[build]
+target = "x86_64-pc-windows-gnu"
+
+# rustup itself belongs to the other toolchain, and pkg-config would take this for a build for a foreign system.
+[env]
+PKG_CONFIG_ALLOW_CROSS = "1"

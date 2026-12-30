@@ -1,0 +1,46 @@
+; The installer from the folder made by tools/bundle.py: iscc /DVersion=0.1.2 installer.iss
+[Setup]
+AppId={{7E0B5C4E-6B0D-4C53-9B53-0B1C5C1D7C5A}
+AppName=Pwnger
+AppVersion={#Version}
+AppPublisher=Pwnger
+AppPublisherURL=https://github.com/Pwnger
+AppSupportURL=https://github.com/Pwnger/windows-client/issues
+LicenseFile=LICENSE
+; For one person: no rights of an administrator are needed.
+PrivilegesRequired=lowest
+DefaultDirName={autopf}\Pwnger
+DisableProgramGroupPage=yes
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+MinVersion=10.0.17763
+OutputDir=dist
+OutputBaseFilename=pwnger-{#Version}-setup
+Compression=lzma2/max
+SolidCompression=yes
+WizardStyle=modern dynamic
+SetupIconFile=assets\pwnger.ico
+UninstallDisplayIcon={app}\pwnger.exe
+
+[Languages]
+Name: en; MessagesFile: compiler:Default.isl
+Name: ru; MessagesFile: compiler:Languages\Russian.isl
+
+[Tasks]
+Name: desktop; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
+
+; Libraries of the former version that the new one no longer needs. A folder without the program is somebody else's.
+[InstallDelete]
+Type: files; Name: "{app}\*.dll"; Check: FileExists(ExpandConstant('{app}\pwnger.exe'))
+Type: filesandordirs; Name: "{app}\share"; Check: FileExists(ExpandConstant('{app}\pwnger.exe'))
+Type: filesandordirs; Name: "{app}\licenses"; Check: FileExists(ExpandConstant('{app}\pwnger.exe'))
+
+[Files]
+Source: bundle\*; DestDir: {app}; Flags: ignoreversion recursesubdirs
+
+[Icons]
+Name: {autoprograms}\Pwnger; Filename: {app}\pwnger.exe
+Name: {autodesktop}\Pwnger; Filename: {app}\pwnger.exe; Tasks: desktop
+
+[Run]
+Filename: {app}\pwnger.exe; Description: "{cm:LaunchProgram,Pwnger}"; Flags: nowait postinstall skipifsilent
