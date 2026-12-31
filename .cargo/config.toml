@@ -5,3 +5,5 @@ target = "x86_64-pc-windows-gnu"
 # rustup itself belongs to the other toolchain, and pkg-config would take this for a build for a foreign system.
 [env]
 PKG_CONFIG_ALLOW_CROSS = "1"
+# Opus cannot ask Windows on Arm64 what the processor knows. NEON is there always, and it is used without asking.
+CFLAGS_aarch64_pc_windows_gnullvm = "-UOPUS_HAVE_RTCD"
