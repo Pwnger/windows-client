@@ -28,9 +28,6 @@ The window of [linux-client](https://github.com/Pwnger/linux-client) as a Window
 
 ## Install
 
-> [!NOTE]
-> There is no release yet.
-
 Take `pwnger-<version>-setup.exe` from the [releases](https://github.com/Pwnger/windows-client/releases). It needs Windows 10 1809 or newer on x86-64 and no rights of an administrator. The sums are in `SHA256SUMS`.
 
 The database lies encrypted in `%LOCALAPPDATA%\pwnger` and stays there when the program is removed.
