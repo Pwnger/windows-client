@@ -1,4 +1,4 @@
-# GTK comes from MSYS2, and so the program is built for its toolchain.
+# GTK comes from MSYS2, and so the program is built for its toolchain. On Arm64: CARGO_BUILD_TARGET=aarch64-pc-windows-gnullvm.
 [build]
 target = "x86_64-pc-windows-gnu"
 

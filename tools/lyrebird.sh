@@ -17,5 +17,5 @@ git clone -q --depth 1 -b "$VERSION" -c advice.detachedHead=false \
 cd "$src"
 [ "$(git rev-parse HEAD)" = "$COMMIT" ] || { echo "the tag $VERSION points to other code" >&2; exit 1; }
 # windowsgui: otherwise a black window of the console opens together with it. checklinkname=0 is asked for by the anet library.
-CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false \
+CGO_ENABLED=0 GOOS=windows GOARCH="$(go env GOHOSTARCH)" go build -trimpath -buildvcs=false \
     -ldflags="-s -w -H=windowsgui -checklinkname=0 -X main.lyrebirdVersion=$VERSION" -o "$out" ./cmd/lyrebird

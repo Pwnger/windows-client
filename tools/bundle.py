@@ -1,5 +1,5 @@
 """Puts the program and everything it needs from MSYS2 into one folder:
-    python tools/bundle.py <pwnger.exe> <lyrebird.exe> <ucrt64 folder> <new folder>"""
+    python tools/bundle.py <pwnger.exe> <lyrebird.exe> <folder of MSYS2> <new folder>"""
 import pathlib
 import re
 import shutil
@@ -15,7 +15,7 @@ shutil.copy(system / "bin/gdbus.exe", out)
 
 
 def libraries(file):
-    text = subprocess.run(["objdump", "-p", file], check=True, capture_output=True, text=True).stdout
+    text = subprocess.run([shutil.which("objdump") or "llvm-objdump", "-p", file], check=True, capture_output=True, text=True).stdout
     return re.findall(r"DLL Name: (\S+)", text)
 
 
