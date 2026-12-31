@@ -5,6 +5,13 @@ use std::sync::LazyLock;
 use std::sync::atomic::{AtomicI64, Ordering};
 use std::time::Instant;
 
+use msgr_gtk::finger::Finger;
+use windows::Security::Credentials::UI::{
+    UserConsentVerificationResult, UserConsentVerifier, UserConsentVerifierAvailability,
+};
+use windows::Win32::System::WinRT::IUserConsentVerifierInterop;
+use windows::core::{HSTRING, factory};
+use windows_future::IAsyncOperation;
 use windows_sys::Win32::Foundation::{HWND, LPARAM};
 use windows_sys::Win32::System::Diagnostics::Debug::{
     SEM_FAILCRITICALERRORS, SEM_NOGPFAULTERRORBOX, SetErrorMode,
@@ -15,6 +22,7 @@ use windows_sys::Win32::System::RemoteDesktop::{
 };
 use windows_sys::Win32::System::Threading::GetCurrentThreadId;
 use windows_sys::Win32::System::WindowsProgramming::QueryUnbiasedInterruptTime;
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::GetActiveWindow;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumThreadWindows, SetWindowDisplayAffinity, WDA_EXCLUDEFROMCAPTURE, WDA_MONITOR, WDA_NONE,
 };
@@ -91,4 +99,47 @@ unsafe extern "system" fn mark(window: HWND, on: LPARAM) -> BOOL {
     let _ = modes.iter().any(|mode| unsafe { SetWindowDisplayAffinity(window, *mode) } != 0);
     // Go on to the next one.
     1
+}
+
+/// The question of the system. It leaves the screen when nobody waits for the answer any more.
+struct Question(IAsyncOperation<UserConsentVerificationResult>);
+
+impl Drop for Question {
+    fn drop(&mut self) {
+        // Allowed at any time, also after the answer.
+        let _ = self.0.Cancel();
+    }
+}
+
+/// Windows Hello: a finger, a face or the PIN of the computer. The question over a window came with Windows 11.
+pub const HELLO: Finger = Finger {
+    ready: || {
+        Box::pin(async {
+            hello().is_some()
+                && match UserConsentVerifier::CheckAvailabilityAsync() {
+                    Ok(asked) => asked.await == Ok(UserConsentVerifierAvailability::Available),
+                    Err(_) => false,
+                }
+        })
+    },
+    ask: |why| {
+        let asked = question(why);
+        Box::pin(async move {
+            let Some(asked) = asked else { return false };
+            asked.0.clone().await == Ok(UserConsentVerificationResult::Verified)
+        })
+    },
+    window: true,
+};
+
+fn hello() -> Option<IUserConsentVerifierInterop> {
+    factory::<UserConsentVerifier, IUserConsentVerifierInterop>().ok()
+}
+
+fn question(why: &str) -> Option<Question> {
+    // SAFETY: the window belongs to this thread, which is busy here, and the system copies the words.
+    unsafe {
+        let window = windows::Win32::Foundation::HWND(GetActiveWindow());
+        hello()?.RequestVerificationForWindowAsync(window, &HSTRING::from(why)).ok().map(Question)
+    }
 }

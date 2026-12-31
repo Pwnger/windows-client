@@ -25,6 +25,7 @@ fn main() -> Result<gtk::glib::ExitCode, std::io::Error> {
         runtime: runtime.handle().clone(),
         locked: system::locked,
         conceal: Some(system::conceal),
+        finger: Some(system::HELLO),
     };
     Ok(msgr_gtk::application(config).run_with_args::<&str>(&[]))
 }
