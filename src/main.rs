@@ -13,7 +13,7 @@ use msgr_core::client::Options;
 fn main() -> Result<gtk::glib::ExitCode, std::io::Error> {
     system::no_crash_reports();
     let runtime = tokio::runtime::Runtime::new()?;
-    let own = std::env::args_os().nth(1);
+    let own = msgr_gtk::given();
     let config = msgr_gtk::Config {
         single: own.is_none(),
         settings: own.as_deref().map_or_else(
