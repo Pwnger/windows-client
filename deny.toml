@@ -2,7 +2,7 @@
 yanked = "deny"
 ignore = [
     # A timing leak is possible only in operations with an RSA private key. Tor relays do them, while a client
-    # only checks the signatures of the directory; there is no fixed version.
+    # only checks the signatures of the directory; the fixed 0.10 has to wait for arti, which still takes 0.9.
     "RUSTSEC-2023-0071",
 ]
 
