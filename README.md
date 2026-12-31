@@ -28,7 +28,7 @@ The window of [linux-client](https://github.com/Pwnger/linux-client) as a Window
 
 ## Install
 
-Take `pwnger-<version>-setup.exe` from the [releases](https://github.com/Pwnger/windows-client/releases). It needs Windows 10 1809 or newer on x86-64 and no rights of an administrator. The sums are in `SHA256SUMS`.
+The [releases](https://github.com/Pwnger/windows-client/releases) hold two installers: `pwnger-<version>-setup.exe` for Windows 10 1809 or newer on x86-64 and `pwnger-<version>-arm64-setup.exe` for Windows 11 on Arm64. They need no rights of an administrator. The sums are in `SHA256SUMS`.
 
 The database lies encrypted in `%LOCALAPPDATA%\pwnger` and stays there when the program is removed.
 
@@ -59,6 +59,8 @@ tools/lyrebird.sh target/lyrebird.exe
 python tools/bundle.py target/x86_64-pc-windows-gnu/release/pwnger.exe target/lyrebird.exe "$MINGW_PREFIX" bundle
 iscc //DVersion=0.1.2 installer.iss
 ```
+
+On Arm64 the terminal is CLANGARM64 and the packages are `mingw-w64-clang-aarch64-{cc,cmake,gtk4,libadwaita,llvm-tools,ninja,pkgconf,python}`. Build with `--target aarch64-pc-windows-gnullvm` and give `iscc` also `//DArm64`.
 
 ## Security
 

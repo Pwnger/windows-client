@@ -1,4 +1,13 @@
-; The installer from the folder made by tools/bundle.py: iscc /DVersion=0.1.2 installer.iss
+; The installer from the folder made by tools/bundle.py: iscc /DVersion=0.1.2 installer.iss,
+; and with /DArm64 for that one.
+#ifdef Arm64
+  #define Computers "arm64"
+  #define Mark "-arm64"
+#else
+  #define Computers "x64compatible"
+  #define Mark ""
+#endif
+
 [Setup]
 AppId={{7E0B5C4E-6B0D-4C53-9B53-0B1C5C1D7C5A}
 AppName=Pwnger
@@ -11,11 +20,11 @@ LicenseFile=LICENSE
 PrivilegesRequired=lowest
 DefaultDirName={autopf}\Pwnger
 DisableProgramGroupPage=yes
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesAllowed={#Computers}
+ArchitecturesInstallIn64BitMode={#Computers}
 MinVersion=10.0.17763
 OutputDir=dist
-OutputBaseFilename=pwnger-{#Version}-setup
+OutputBaseFilename=pwnger-{#Version}{#Mark}-setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern dynamic
