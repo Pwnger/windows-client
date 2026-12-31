@@ -157,6 +157,8 @@ jobs:
           submodules: recursive
           persist-credentials: false
       - run: python3 linux-client/core/tools/deps.py
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   release:
     if: github.event_name == 'push' && github.ref_type == 'tag'

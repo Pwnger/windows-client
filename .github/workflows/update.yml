@@ -22,6 +22,8 @@ jobs:
       - run: git submodule update --remote linux-client && git -C linux-client submodule update --init --recursive
       - run: sed -i "s/^channel.*/$(grep ^channel linux-client/rust-toolchain.toml)/" rust-toolchain.toml
       - run: python3 linux-client/core/tools/deps.py --take
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: pack
         run: |
           git diff --quiet || echo new=yes >> "$GITHUB_OUTPUT"
