@@ -36,7 +36,7 @@ The database lies encrypted in `%LOCALAPPDATA%\pwnger` and stays there when the 
 
 | | Windows |
 |---|---|
-| Bluetooth | no; nearby exchange goes over the local network and through files |
+| Bluetooth | the computer finds and calls phones and Linux computers; two Windows computers do not find each other |
 | Camera | no; a QR code is read from a picture or the clipboard |
 | Screen readers | no: GTK for Windows is built without them |
 | Clipboard history (Win+V) | keeps what was copied, the program cannot wipe it |
