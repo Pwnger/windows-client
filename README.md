@@ -15,6 +15,8 @@
 
 [Install](#install) · [What differs](#what-differs-from-linux) · [Window](https://github.com/Pwnger/linux-client/blob/main/docs/window.md) · [Core](https://github.com/Pwnger/core) · [Privacy policy](https://github.com/Pwnger/core/blob/main/PRIVACY.md)
 
+<img src="docs/img/window.png" width="720" alt="The first page on Windows">
+
 </div>
 
 ---

@@ -15,6 +15,8 @@
 
 [Установка](#установка) · [Отличия](#отличия-от-linux) · [Окно](https://github.com/Pwnger/linux-client/blob/main/docs/window.ru.md) · [Ядро](https://github.com/Pwnger/core) · [Политика приватности](https://github.com/Pwnger/core/blob/main/PRIVACY.ru.md)
 
+<img src="docs/img/window.png" width="720" alt="Первая страница в Windows">
+
 </div>
 
 ---
