@@ -16,6 +16,9 @@ allow = [
 # MPL requires publishing only changes to its own files, and we change none.
 exceptions = [
     { allow = ["MPL-2.0"], crate = "option-ext" },
+    { allow = ["MPL-2.0"], crate = "fxtranslate" },
+    # For data: the list of those who vouch for web sites.
+    { allow = ["CDLA-Permissive-2.0"], crate = "webpki-roots" },
     { allow = ["MPL-2.0"], crate = "symphonia" },
     { allow = ["MPL-2.0"], crate = "symphonia-bundle-flac" },
     { allow = ["MPL-2.0"], crate = "symphonia-bundle-mp3" },

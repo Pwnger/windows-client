@@ -11,7 +11,7 @@ use gtk::prelude::*;
 use msgr_core::client::Options;
 
 fn main() -> Result<gtk::glib::ExitCode, std::io::Error> {
-    system::no_crash_reports();
+    msgr_guard::harden();
     let runtime = tokio::runtime::Runtime::new()?;
     let own = msgr_gtk::given();
     let config = msgr_gtk::Config {

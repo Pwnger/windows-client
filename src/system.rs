@@ -13,9 +13,6 @@ use windows::Win32::System::WinRT::IUserConsentVerifierInterop;
 use windows::core::{HSTRING, factory};
 use windows_future::IAsyncOperation;
 use windows_sys::Win32::Foundation::{HWND, LPARAM};
-use windows_sys::Win32::System::Diagnostics::Debug::{
-    SEM_FAILCRITICALERRORS, SEM_NOGPFAULTERRORBOX, SetErrorMode,
-};
 use windows_sys::Win32::System::RemoteDesktop::{
     WTS_CURRENT_SERVER_HANDLE, WTS_CURRENT_SESSION, WTS_SESSIONSTATE_LOCK, WTSFreeMemory,
     WTSINFOEXW, WTSQuerySessionInformationW, WTSSessionInfoEx,
@@ -27,12 +24,6 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumThreadWindows, SetWindowDisplayAffinity, WDA_EXCLUDEFROMCAPTURE, WDA_MONITOR, WDA_NONE,
 };
 use windows_sys::core::BOOL;
-
-/// A report of a crash carries pieces of memory, and there may be keys in them.
-pub fn no_crash_reports() {
-    // SAFETY: takes only a number.
-    unsafe { SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX) };
-}
 
 /// Whether the screen is locked now or the computer has slept since the last question.
 pub fn locked() -> bool {

@@ -27,6 +27,7 @@ indexing_slicing = "deny"
 [dependencies]
 gtk = { package = "gtk4", version = "0.11.5", features = ["v4_12"] }
 msgr-core = { path = "linux-client/core/crates/core" }
+msgr-guard = { path = "linux-client/core/crates/guard" }
 msgr-gtk = { package = "pwnger", path = "linux-client/crates/window" }
 msgr-words = { path = "linux-client/core/crates/words" }
 tokio = { version = "1.55.1", features = ["rt-multi-thread"] }
@@ -36,7 +37,6 @@ windows = { version = "0.101.0", features = ["Security_Credentials_UI", "Win32_F
 windows-future = "0.101.0"
 windows-sys = { version = "0.101.0", features = [
     "Win32_Foundation",
-    "Win32_System_Diagnostics_Debug",
     "Win32_System_RemoteDesktop",
     "Win32_System_Threading",
     "Win32_System_WindowsProgramming",
@@ -58,4 +58,5 @@ tor-circmgr = { path = "linux-client/core/vendor/tor-circmgr" }
 tor-dirclient = { path = "linux-client/core/vendor/tor-dirclient" }
 tor-dirmgr = { path = "linux-client/core/vendor/tor-dirmgr" }
 tor-hsservice = { path = "linux-client/core/vendor/tor-hsservice" }
+tor-memquota = { path = "linux-client/core/vendor/tor-memquota" }
 tor-persist = { path = "linux-client/core/vendor/tor-persist" }
