@@ -4,5 +4,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: {interval: weekly}
+    # Some of them run beside the keys of a signature: a week is enough for a stolen one to be noticed.
+    cooldown: {default-days: 7}
     groups:
       actions: {patterns: ['*']}

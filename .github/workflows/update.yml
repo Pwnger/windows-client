@@ -84,7 +84,10 @@ jobs:
           git checkout -q -b update
           echo "$PATCH" | base64 -d | git apply --index --allow-empty
           # Programs of others have written this one, so it may change nothing but the versions of libraries.
+          rest() { git ls-files -z '*Cargo.toml' | xargs -0 sed -E 's/"[0-9][0-9.]*"/""/g' | sha256sum; }
+          before=$(rest)
           git apply --index --allow-empty --include=Cargo.toml --include=Cargo.lock "$RUNNER_TEMP/libraries.patch"
+          [ "$(rest)" = "$before" ]
           git update-index --cacheinfo "160000,$NEW,linux-client"
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m 'Newest window and libraries'
