@@ -30,7 +30,9 @@
 
 ## Установка
 
-В [выпусках](https://github.com/Pwnger/windows-client/releases) два установщика: `pwnger-<версия>-setup.exe` для Windows 10 1809 и новее на x86-64 и `pwnger-<версия>-arm64-setup.exe` для Windows 11 на Arm64. Права администратора не нужны. Суммы лежат в `SHA256SUMS`.
+В [выпусках](https://github.com/Pwnger/windows-client/releases) два установщика: `pwnger-<версия>-setup.exe` для Windows 10 1809 и новее на x86-64 и `pwnger-<версия>-arm64-setup.exe` для Windows 11 на Arm64. Права администратора не нужны.
+
+Установщики не подписаны, поэтому Windows предупреждает о неизвестном издателе. Сравните сумму с `SHA256SUMS` (`Get-FileHash <файл>` в PowerShell), затем выберите **Подробнее → Выполнить в любом случае**.
 
 База лежит зашифрованной в `%LOCALAPPDATA%\pwnger` и остаётся там после удаления программы.
 

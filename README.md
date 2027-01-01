@@ -30,7 +30,9 @@ The window of [linux-client](https://github.com/Pwnger/linux-client) as a Window
 
 ## Install
 
-The [releases](https://github.com/Pwnger/windows-client/releases) hold two installers: `pwnger-<version>-setup.exe` for Windows 10 1809 or newer on x86-64 and `pwnger-<version>-arm64-setup.exe` for Windows 11 on Arm64. They need no rights of an administrator. The sums are in `SHA256SUMS`.
+The [releases](https://github.com/Pwnger/windows-client/releases) hold two installers: `pwnger-<version>-setup.exe` for Windows 10 1809 or newer on x86-64 and `pwnger-<version>-arm64-setup.exe` for Windows 11 on Arm64. They need no rights of an administrator.
+
+The installers are not signed, so Windows warns about an unknown publisher. Compare the sum with `SHA256SUMS` (`Get-FileHash <file>` in PowerShell), then choose **More info → Run anyway**.
 
 The database lies encrypted in `%LOCALAPPDATA%\pwnger` and stays there when the program is removed.
 
