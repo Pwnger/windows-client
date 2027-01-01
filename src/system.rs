@@ -14,16 +14,16 @@ use windows::core::{HSTRING, factory};
 use windows_future::IAsyncOperation;
 use windows_sys::Win32::Foundation::{HWND, LPARAM};
 use windows_sys::Win32::System::RemoteDesktop::{
-    WTS_CURRENT_SERVER_HANDLE, WTS_CURRENT_SESSION, WTS_SESSIONSTATE_LOCK, WTSFreeMemory,
-    WTSINFOEXW, WTSQuerySessionInformationW, WTSSessionInfoEx,
+    WTS_CURRENT_SERVER_HANDLE, WTS_CURRENT_SESSION, WTS_SESSIONSTATE_LOCK, WTSDisconnected,
+    WTSFreeMemory, WTSINFOEXW, WTSQuerySessionInformationW, WTSSessionInfoEx,
 };
-use windows_sys::Win32::System::Threading::GetCurrentThreadId;
+use windows_sys::Win32::System::Threading::{CreateMutexW, GetCurrentThreadId};
 use windows_sys::Win32::System::WindowsProgramming::QueryUnbiasedInterruptTime;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::GetActiveWindow;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     EnumThreadWindows, SetWindowDisplayAffinity, WDA_EXCLUDEFROMCAPTURE, WDA_MONITOR, WDA_NONE,
 };
-use windows_sys::core::BOOL;
+use windows_sys::core::{BOOL, w};
 
 /// Whether the screen is locked now or the computer has slept since the last question.
 pub fn locked() -> bool {
@@ -43,6 +43,13 @@ fn slept() -> bool {
     asleep.saturating_sub(BEFORE.swap(asleep, Ordering::Relaxed)) > 1
 }
 
+/// Tells the installer and the uninstaller that the program runs: under it they would leave half of the files. It lasts as
+/// long as the process.
+pub fn mark_running() {
+    // SAFETY: the name is a constant text that ends with a zero, and the system gives the mark up with the process.
+    unsafe { CreateMutexW(std::ptr::null(), 0, w!("PwngerRuns")) };
+}
+
 /// No answer counts as "no": locking by time remains.
 fn screen() -> bool {
     let (mut info, mut size) = (std::ptr::null_mut(), 0);
@@ -59,18 +66,21 @@ fn screen() -> bool {
     if answered == 0 || info.is_null() {
         return false;
     }
-    let mut flags = None;
+    let mut away = false;
     if size as usize >= size_of::<WTSINFOEXW>() {
         // SAFETY: the buffer is not shorter than the structure asked for, and its alignment is not relied on.
         let got = unsafe { info.cast::<WTSINFOEXW>().read_unaligned() };
         if got.Level == 1 {
             // SAFETY: at the first level the union holds exactly this.
-            flags = Some(unsafe { got.Data.WTSInfoExLevel1.SessionFlags });
+            let about = unsafe { got.Data.WTSInfoExLevel1 };
+            // Another person's turn at the computer, or a remote desktop that was closed, is no lock for the system.
+            away = about.SessionFlags == WTS_SESSIONSTATE_LOCK.cast_signed()
+                || about.SessionState == WTSDisconnected;
         }
     }
     // SAFETY: the buffer came from the call above and is not used any more.
     unsafe { WTSFreeMemory(info.cast()) };
-    flags == Some(WTS_SESSIONSTATE_LOCK.cast_signed())
+    away
 }
 
 /// Keeps the windows of this thread out of screenshots, recordings and Recall, or lets them in again.

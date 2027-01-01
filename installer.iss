@@ -30,6 +30,8 @@ SolidCompression=yes
 WizardStyle=modern dynamic
 SetupIconFile=assets\pwnger.ico
 UninstallDisplayIcon={app}\pwnger.exe
+; The name from src/system.rs: asks to quit Pwnger first, before a file is touched.
+AppMutex=PwngerRuns
 
 [Languages]
 Name: en; MessagesFile: compiler:Default.isl

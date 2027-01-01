@@ -12,6 +12,7 @@ use msgr_core::client::Options;
 
 fn main() -> Result<gtk::glib::ExitCode, std::io::Error> {
     msgr_guard::harden();
+    system::mark_running();
     let runtime = tokio::runtime::Runtime::new()?;
     let own = msgr_gtk::given();
     let config = msgr_gtk::Config {
