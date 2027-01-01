@@ -3286,6 +3286,9 @@ dependencies = [
 [[package]]
 name = "msgr-emoji"
 version = "0.1.2"
+dependencies = [
+ "unicode-normalization",
+]
 
 [[package]]
 name = "msgr-guard"
