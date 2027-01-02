@@ -16,6 +16,12 @@
 [Установка](#установка) · [Отличия](#отличия-от-linux) · [Окно](https://github.com/Pwnger/linux-client/blob/main/docs/window.ru.md) · [Ядро](https://github.com/Pwnger/core) · [Политика приватности](https://github.com/Pwnger/core/blob/main/PRIVACY.ru.md)
 
 <img src="docs/img/window.png" width="720" alt="Первая страница в Windows">
+<br>
+<img src="https://raw.githubusercontent.com/Pwnger/linux-client/main/docs/img/window.ru.png" width="720" alt="Переписка в окне">
+<br>
+<img src="https://raw.githubusercontent.com/Pwnger/linux-client/main/docs/img/chat.ru.png" width="236" alt="Фото и геопозиция"> <img src="https://raw.githubusercontent.com/Pwnger/linux-client/main/docs/img/plus.ru.png" width="236" alt="Что предлагает +"> <img src="https://raw.githubusercontent.com/Pwnger/linux-client/main/docs/img/settings.ru.png" width="236" alt="Настройки">
+<br>
+<sub>Переписка снята на Linux: окно то же самое.</sub>
 
 </div>
 

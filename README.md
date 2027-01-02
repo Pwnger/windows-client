@@ -16,6 +16,12 @@
 [Install](#install) · [What differs](#what-differs-from-linux) · [Window](https://github.com/Pwnger/linux-client/blob/main/docs/window.md) · [Core](https://github.com/Pwnger/core) · [Privacy policy](https://github.com/Pwnger/core/blob/main/PRIVACY.md)
 
 <img src="docs/img/window.png" width="720" alt="The first page on Windows">
+<br>
+<img src="https://raw.githubusercontent.com/Pwnger/linux-client/main/docs/img/window.png" width="720" alt="A conversation in the window">
+<br>
+<img src="https://raw.githubusercontent.com/Pwnger/linux-client/main/docs/img/chat.png" width="236" alt="A photo and a location"> <img src="https://raw.githubusercontent.com/Pwnger/linux-client/main/docs/img/plus.png" width="236" alt="What + offers"> <img src="https://raw.githubusercontent.com/Pwnger/linux-client/main/docs/img/settings.png" width="236" alt="Settings">
+<br>
+<sub>The conversation is shown on Linux: the window is the same.</sub>
 
 </div>
 
