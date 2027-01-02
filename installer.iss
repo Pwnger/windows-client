@@ -12,8 +12,8 @@
 AppId={{7E0B5C4E-6B0D-4C53-9B53-0B1C5C1D7C5A}
 AppName=Pwnger
 AppVersion={#Version}
-AppPublisher=Pwnger
-AppPublisherURL=https://github.com/Pwnger
+AppPublisher=PWN-ALL AUDITING, REVIEWING &TESTING CYBER RISKS CO. L.L.C
+AppPublisherURL=https://pwn-all.com/company-details.html
 AppSupportURL=https://github.com/Pwnger/windows-client/issues
 LicenseFile=LICENSE
 ; For one person: no rights of an administrator are needed.
