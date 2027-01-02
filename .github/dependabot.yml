@@ -1,10 +1,10 @@
 # The window, the core and the Rust libraries: .github/workflows/update.yml
+# A week is usually enough for a stolen release to be noticed. Updates that close a known hole do not wait for it.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: {interval: weekly}
-    # Some of them run beside the keys of a signature: a week is enough for a stolen one to be noticed.
     cooldown: {default-days: 7}
     groups:
       actions: {patterns: ['*']}

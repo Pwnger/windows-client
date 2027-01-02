@@ -1,19 +1,32 @@
 # Once a week takes the newest window (and the core in it) and Rust libraries. Dependabot cannot: they have to move together.
+# A release has to be a week old. On other days only a known hole is a reason.
 name: Update
 on:
   schedule:
     - cron: '17 8 * * 1'
+    - cron: '17 8 * * 0,2-6'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  own:
+  holes:
+    if: github.event.schedule == '17 8 * * 0,2-6'
     runs-on: ubuntu-24.04
-    # Nothing of the libraries runs here, and another job cannot change these values.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check advisories
+
+  take:
+    needs: holes
+    if: ${{ !cancelled() && needs.holes.result != 'success' }}
+    runs-on: ubuntu-24.04
     outputs:
       new: ${{ steps.pack.outputs.new }}
-      window: ${{ steps.pack.outputs.window }}
-      patch: ${{ steps.pack.outputs.patch }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -24,45 +37,22 @@ jobs:
       - run: python3 linux-client/core/tools/deps.py --take
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: python3 linux-client/core/tools/deps.py --crates
       - id: pack
         run: |
           git diff --quiet || echo new=yes >> "$GITHUB_OUTPUT"
-          echo "window=$(git -C linux-client rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          echo "patch=$(git diff --ignore-submodules | base64 -w0)" >> "$GITHUB_OUTPUT"
-
-  libraries:
-    needs: own
-    runs-on: ubuntu-24.04
-    outputs:
-      new: ${{ steps.pack.outputs.new }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          submodules: recursive
-          persist-credentials: false
-      - run: |
-          git -C linux-client fetch -q origin "$NEW"
-          git -C linux-client checkout -q "$NEW"
-          git -C linux-client submodule update --init --recursive
-          echo "$PATCH" | base64 -d | git apply --allow-empty
-          git add -A
-        env:
-          NEW: ${{ needs.own.outputs.window }}
-          PATCH: ${{ needs.own.outputs.patch }}
-      - run: cargo install --locked cargo-edit --target x86_64-unknown-linux-gnu
-      - run: cargo upgrade --incompatible && cargo update
-      - id: pack
-        run: |
-          git diff --quiet || echo new=yes >> "$GITHUB_OUTPUT"
-          git diff --ignore-submodules > libraries.patch
+          git -C linux-client rev-parse HEAD > linux-client.new
+          git diff --ignore-submodules > update.patch
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: libraries
-          path: libraries.patch
+          name: update
+          path: |
+            linux-client.new
+            update.patch
 
   offer:
-    needs: [own, libraries]
-    if: needs.own.outputs.new == 'yes' || needs.libraries.outputs.new == 'yes'
+    needs: take
+    if: ${{ !cancelled() && needs.take.outputs.new == 'yes' }}
     runs-on: ubuntu-24.04
     # It may write here, and so it runs nothing of ours or of the libraries.
     permissions:
@@ -71,24 +61,19 @@ jobs:
       pull-requests: write
     env:
       GH_TOKEN: ${{ github.token }}
-      NEW: ${{ needs.own.outputs.window }}
-      PATCH: ${{ needs.own.outputs.patch }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: libraries
-          path: ${{ runner.temp }}
+          name: update
+          path: ${{ runner.temp }}/update
       # A pull request made with this token starts no checks, so they are started by name.
       - run: |
+          from=$RUNNER_TEMP/update
           git checkout -q -b update
-          echo "$PATCH" | base64 -d | git apply --index --allow-empty
-          # Programs of others have written this one, so it may change nothing but the versions of libraries.
-          rest() { git ls-files -z '*Cargo.toml' | xargs -0 sed -E 's/"[0-9][0-9.]*"/""/g' | sha256sum; }
-          before=$(rest)
-          git apply --index --allow-empty --include=Cargo.toml --include=Cargo.lock "$RUNNER_TEMP/libraries.patch"
-          [ "$(rest)" = "$before" ]
-          git update-index --cacheinfo "160000,$NEW,linux-client"
+          [ ! -s "$from/update.patch" ] || git apply --index "$from/update.patch"
+          commit=$(grep -xE '[0-9a-f]{40}' "$from/linux-client.new")
+          git update-index --cacheinfo "160000,$commit,linux-client"
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m 'Newest window and libraries'
           git push -qf origin update
